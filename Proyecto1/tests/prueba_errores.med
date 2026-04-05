@@ -1,0 +1,19 @@
+HOSPITAL "Clinica del Terror" {
+    PACIENTES {
+        paciente: "Victima Uno" [edad: 30, tipo_sangre: "Z+", habitacion: 500] @ # ~
+        paciente: "Victima Dos [edad: 40, tipo_sangre: "O-", habitacion: 501] %
+        paciente: "Victima Tres" [edad: 999, tipo_sangre: "H+", habitacion: 502] &
+    };
+    MEDICOS {
+        medico: "Dr. Frankenstein" [especialidad: BRUJERIA, codigo: "MED-666"] ! ?
+        medico: "Dra. Invisible" [especialidad: CIRUGIA, codigo: "MED-000] $
+    };
+    CITAS {
+        cita: "Victima Uno" con "Dr. Frankenstein" [fecha: 2026-99-99, hora: 30:99]
+        cita: "Victima Dos" con "Dra. Invisible" [fecha: 0000-00-00, hora: 25:61] * ^
+    };
+    DIAGNOSTICOS {
+        diagnostico: "Victima Uno" [condicion: "Susto", medicamento: "Agua, dosis: NUNCA]
+        @ # $ % &
+    };
+};

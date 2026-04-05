@@ -1,0 +1,13 @@
+HOSPITAL "Clinica Central" {
+    PACIENTES {
+        paciente: "Carlos Ruiz" [edad: 50, tipo_sangre: "B+", habitacion: 200] @
+    };
+    MEDICOS {
+        medico: "Dr. Santos" [especialidad: CARDIOLOGIA, codigo: "MED-010"] $
+    };
+    CITAS {
+        cita: "Carlos Ruiz" con "Dr. Santos" [fecha: 2026-06-15, hora: 10:00] &
+    };
+    DIAGNOSTICOS {
+    };
+};

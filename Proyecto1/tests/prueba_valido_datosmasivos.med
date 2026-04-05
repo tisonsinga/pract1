@@ -1,0 +1,34 @@
+HOSPITAL "Hospital San Juan de Dios" {
+    PACIENTES {
+        paciente: "Paciente Uno" [edad: 21, tipo_sangre: "A+", habitacion: 101],
+        paciente: "Paciente Dos" [edad: 34, tipo_sangre: "O-", habitacion: 102],
+        paciente: "Paciente Tres" [edad: 45, tipo_sangre: "B+", habitacion: 103],
+        paciente: "Paciente Cuatro" [edad: 56, tipo_sangre: "AB-", habitacion: 104],
+        paciente: "Paciente Cinco" [edad: 67, tipo_sangre: "O+", habitacion: 105],
+        paciente: "Paciente Seis" [edad: 18, tipo_sangre: "A-", habitacion: 106],
+        paciente: "Paciente Siete" [edad: 29, tipo_sangre: "B-", habitacion: 107],
+        paciente: "Paciente Ocho" [edad: 38, tipo_sangre: "AB+", habitacion: 108]
+    };
+    MEDICOS {
+        medico: "Dr. Medico Alfa" [especialidad: CIRUGIA, codigo: "MED-101"],
+        medico: "Dra. Medico Beta" [especialidad: PEDIATRIA, codigo: "MED-102"],
+        medico: "Dr. Medico Gamma" [especialidad: CARDIOLOGIA, codigo: "MED-103"],
+        medico: "Dra. Medico Delta" [especialidad: NEUROLOGIA, codigo: "MED-104"]
+    };
+    CITAS {
+        cita: "Paciente Uno" con "Dr. Medico Alfa" [fecha: 2026-10-01, hora: 08:00],
+        cita: "Paciente Dos" con "Dra. Medico Beta" [fecha: 2026-10-01, hora: 09:00],
+        cita: "Paciente Tres" con "Dr. Medico Gamma" [fecha: 2026-10-02, hora: 10:00],
+        cita: "Paciente Cuatro" con "Dra. Medico Delta" [fecha: 2026-10-02, hora: 11:00],
+        cita: "Paciente Cinco" con "Dr. Medico Alfa" [fecha: 2026-10-03, hora: 12:00],
+        cita: "Paciente Seis" con "Dra. Medico Beta" [fecha: 2026-10-03, hora: 13:00],
+        cita: "Paciente Siete" con "Dr. Medico Gamma" [fecha: 2026-10-04, hora: 14:00],
+        cita: "Paciente Ocho" con "Dra. Medico Delta" [fecha: 2026-10-04, hora: 15:00]
+    };
+    DIAGNOSTICOS {
+        diagnostico: "Paciente Uno" [condicion: "Fiebre", medicamento: "Paracetamol", dosis: CADA_8_HORAS],
+        diagnostico: "Paciente Tres" [condicion: "Migraña", medicamento: "Ibuprofeno", dosis: CADA_12_HORAS],
+        diagnostico: "Paciente Cinco" [condicion: "Infeccion", medicamento: "Amoxicilina", dosis: DIARIA],
+        diagnostico: "Paciente Siete" [condicion: "Alergia", medicamento: "Loratadina", dosis: DIARIA]
+    };
+};

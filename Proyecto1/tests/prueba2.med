@@ -1,0 +1,25 @@
+HOSPITAL "Centro Medico La Esperanza" {
+    
+    PACIENTES {
+        paciente: "Lucia Fernandez" [edad: 28, tipo_sangre: "A+", habitacion: 101],
+        paciente: "Miguel Angel" [edad: 45, tipo_sangre: "O-", habitacion: 205] @
+        paciente: "Sofia Castro" [edad: 33, tipo_sangre: "AB+", habitacion: 304]
+    };
+
+    MEDICOS {
+        medico: "Dr. Carlos Ruiz" [especialidad: CIRUGIA, codigo: "MED-010"],
+        medico: "Dra. Elena Gomez" [especialidad: PEDIATRIA, codigo: "MED-011"] $
+    };
+
+    CITAS {
+        cita: "Lucia Fernandez" con "Dr. Carlos Ruiz" [fecha: 2026-05-12, hora: 14:00],
+        cita: "Miguel Angel" con "Dra. Elena Gomez" [fecha: 2026-05-13, hora: 09:30]
+        ?
+        cita: "Sofia Castro" con "Dr. Carlos Ruiz" [fecha: 2026-05-12, hora: 14:00]
+    };
+
+    DIAGNOSTICOS {
+        diagnostico: "Lucia Fernandez" [condicion: "Apendicitis", medicamento: "Ibuprofeno 400mg", dosis: CADA_8_HORAS],
+        diagnostico: "Miguel Angel" [condicion: "Gripe", medicamento: "Acetaminofen 500mg", dosis: CADA_12_HORAS] &
+    };
+}

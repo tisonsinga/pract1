@@ -1,0 +1,14 @@
+HOSPITAL "Hospital General" {
+    PACIENTES {
+        paciente: "Maria Torres [edad: 28, tipo_sangre: "AB+", habitacion: 301]
+    };
+    MEDICOS {
+        medico: "Dra. Silva" [especialidad: NEUROLOGIA, codigo: "MED-011"]
+    };
+    CITAS {
+        cita: "Maria Torres" con "Dra. Silva" [fecha: 2026-07-20, hora: 09:15]
+    };
+    DIAGNOSTICOS {
+        diagnostico: "Maria Torres" [condicion: "Migraña severa, medicamento: "Paracetamol", dosis: CADA_12_HORAS]
+    };
+};

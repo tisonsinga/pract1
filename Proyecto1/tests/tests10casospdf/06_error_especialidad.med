@@ -1,0 +1,13 @@
+HOSPITAL "Hospital Especializado" {
+    PACIENTES {
+        paciente: "Pedro Luna" [edad: 19, tipo_sangre: "B-", habitacion: 601]
+    };
+    MEDICOS {
+        medico: "Dr. Aguilar" [especialidad: ODONTOLOGIA, codigo: "MED-040"],
+        medico: "Dra. Pinto" [especialidad: DERMATOLOGIA, codigo: "MED-041"]
+    };
+    CITAS {
+    };
+    DIAGNOSTICOS {
+    };
+};
