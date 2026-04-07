@@ -1,0 +1,18 @@
+HOSPITAL "Hospital San Carlos" {
+    PACIENTES {
+        paciente: "Juan Morales" [edad: 45, tipo_sangre: "O+", habitacion: 101],
+        paciente: "Ana Lopez" [edad: 32, tipo_sangre: "A-", habitacion: 102]
+    };
+    MEDICOS {
+        medico: "Dr. Perez" [especialidad: CIRUGIA, codigo: "MED-001"],
+        medico: "Dra. Gomez" [especialidad: PEDIATRIA, codigo: "MED-002"]
+    };
+    CITAS {
+        cita: "Juan Morales" con "Dr. Perez" [fecha: 2026-05-10, hora: 08:30],
+        cita: "Ana Lopez" con "Dra. Gomez" [fecha: 2026-05-11, hora: 14:00]
+    };
+    DIAGNOSTICOS {
+        diagnostico: "Juan Morales" [condicion: "Apendicitis", medicamento: "Ibuprofeno 400mg", dosis: CADA_8_HORAS],
+        diagnostico: "Ana Lopez" [condicion: "Gripe", medicamento: "Acetaminofen", dosis: DIARIA]
+    };
+};

@@ -1,0 +1,14 @@
+HOSPITAL "Centro Medico" {
+    PACIENTES {
+        paciente: "Luis Blanco" [edad: 60, tipo_sangre: "O-", habitacion: 405]
+    };
+    MEDICOS {
+        medico: "Dr. Fuentes" [especialidad: ONCOLOGIA, codigo: "MED-020"]
+    };
+    CITAS {
+        cita: "Luis Blanco" con "Dr. Fuentes" [fecha: 2026-15-10, hora: 11:00],
+        cita: "Luis Blanco" con "Dr. Fuentes" [fecha: 2026-13-40, hora: 12:00]
+    };
+    DIAGNOSTICOS {
+    };
+};

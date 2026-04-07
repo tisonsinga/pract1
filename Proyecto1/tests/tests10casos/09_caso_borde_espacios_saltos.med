@@ -1,0 +1,13 @@
+HOSPITAL           "Clinica Espacial"             {
+
+    PACIENTES 
+    {
+        paciente:        "Elena Mota" 
+        [edad:    40, 
+        tipo_sangre: "O+", 
+        habitacion: 888]
+    };
+
+    MEDICOS { medico: "Dr. Cosmos" [especialidad: CIRUGIA, codigo: "MED-088"] };
+    CITAS {}; DIAGNOSTICOS {};
+};

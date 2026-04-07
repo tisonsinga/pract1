@@ -1,0 +1,14 @@
+HOSPITAL "Clinica del Sol" {
+    PACIENTES {
+        paciente: "Diana Castro" [edad: 22, tipo_sangre: "A+", habitacion: 501]
+    };
+    MEDICOS {
+        medico: "Dra. Rojas" [especialidad: MEDICINA_GENERAL, codigo: "MED-030"]
+    };
+    CITAS {
+        cita: "Diana Castro" con "Dra. Rojas" [fecha: 2026-08-01, hora: 25:00],
+        cita: "Diana Castro" con "Dra. Rojas" [fecha: 2026-08-05, hora: 12:75]
+    };
+    DIAGNOSTICOS {
+    };
+};

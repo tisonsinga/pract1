@@ -1,6 +1,38 @@
 #include "LexicalAnalyzer.h"
 #include <cctype>
 
+bool isFechaValida(const std::string& fecha) {
+    if (fecha.length() != 10) return false;
+    try {
+        int anio = std::stoi(fecha.substr(0, 4));
+        int mes = std::stoi(fecha.substr(5, 2));
+        int dia = std::stoi(fecha.substr(8, 2));
+
+        if (mes < 1 || mes > 12) return false;
+
+        int diasEnMes[] = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+        if (mes == 2 && ((anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0))) {
+            diasEnMes[2] = 29;
+        }
+        if (dia < 1 || dia > diasEnMes[mes]) return false;
+    } catch (...) {
+        return false;
+    }
+    return true;
+}
+
+bool isHoraValida(const std::string& hora) {
+    if (hora.length() != 5) return false;
+    try {
+        int h = std::stoi(hora.substr(0, 2));
+        int m = std::stoi(hora.substr(3, 2));
+        if (h < 0 || h > 23 || m < 0 || m > 59) return false;
+    } catch (...) {
+        return false;
+    }
+    return true;
+}
+
 LexicalAnalyzer::LexicalAnalyzer(std::string text) {
     input = text;
     pos = 0;
@@ -51,9 +83,12 @@ void LexicalAnalyzer::analyze() {
 
     while (true) {
         char c = peek();
+
+        unsigned char uc = static_cast<unsigned char>(c);
+
         switch (state) {
         case 0:
-            if (isspace(c)) { advance(); break; }
+            if (isspace(uc) || c == (char)160) { advance(); break; }
             if (c == '\0') return; // fin de archivo
 
             if (c == '{' || c == '}' || c == '[' || c == ']' || c == ':' || c == ',' || c == ';') {
@@ -62,8 +97,8 @@ void LexicalAnalyzer::analyze() {
                 lexeme = "";
                 break;
             }
-            if (isalpha(c) || c == '_') { lexeme += advance(); state = 1; break; }
-            if (isdigit(c)) { lexeme += advance(); state = 2; break; }
+            if (isalpha(uc) || c == '_') { lexeme += advance(); state = 1; break; }
+            if (isdigit(uc)) { lexeme += advance(); state = 2; break; }
             if (c == '"') { lexeme += advance(); state = 3; break; }
 
             // si no cayo en nada anterior, es un error lexico
@@ -128,7 +163,12 @@ void LexicalAnalyzer::analyze() {
         case 11:
             if (isdigit(c)) { lexeme += advance(); }
             else {
-                tokens.push_back(Token(TokenType::DATE, lexeme, line, column - lexeme.length()));
+                // Valida la fecha antes de guardarla
+                if (isFechaValida(lexeme)) {
+                    tokens.push_back(Token(TokenType::DATE, lexeme, line, column - lexeme.length()));
+                } else {
+                    errors.push_back(LexicalError(lexeme, "Fecha fuera de rango", "El mes o dia no es valido. Formato esperado: AAAA-MM-DD", line, column - lexeme.length()));
+                }
                 lexeme = "";
                 state = 0;
             }
@@ -137,12 +177,16 @@ void LexicalAnalyzer::analyze() {
         case 15: // validando hora
             if (isdigit(c)) { lexeme += advance(); }
             else {
-                tokens.push_back(Token(TokenType::TIME, lexeme, line, column - lexeme.length()));
+                // NUEVO: Validar la hora antes de guardarla
+                if (isHoraValida(lexeme)) {
+                    tokens.push_back(Token(TokenType::TIME, lexeme, line, column - lexeme.length()));
+                } else {
+                    errors.push_back(LexicalError(lexeme, "Hora fuera de rango", "La hora no es valida. Formato esperado: HH:MM en 24h", line, column - lexeme.length()));
+                }
                 lexeme = "";
                 state = 0;
             }
             break;
-
         case 20: // ids de medicos o pacientes
             if (isdigit(c)) { lexeme += advance(); }
             else {

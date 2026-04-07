@@ -27,7 +27,7 @@ void ReportGenerator::generatePatientReport(const std::vector<Token>& tokens) {
         if (tokens[i].lexeme == "diagnostico") {
             DiagnosticoInfo d;
             if (i + 2 < tokens.size()) d.nombrePaciente = tokens[i+2].lexeme;
-            for (size_t j = i; j < i + 20 && j < tokens.size(); ++j) {
+            for (size_t j = i; j < i + 40 && j < tokens.size(); ++j) {
                 if (tokens[j].lexeme == "condicion") d.condicion = tokens[j+2].lexeme;
                 if (tokens[j].lexeme == "medicamento") d.medicamento = tokens[j+2].lexeme;
             }
@@ -77,18 +77,42 @@ void ReportGenerator::generateMedicoReport(const std::vector<Token>& tokens) {
 
     // 1. Extraer Médicos y Citas para cruzar datos
     for (size_t i = 0; i < tokens.size(); ++i) {
+
+        // Bloque Médico
         if (tokens[i].lexeme == "medico") {
             Medico m;
-            if (i + 2 < tokens.size()) m.nombre = tokens[i+2].lexeme;
+            if (i + 2 < tokens.size()) {
+                m.nombre = tokens[i+2].lexeme;
+                // Quitamos las comillas para evitar fallos de comparación
+                m.nombre.erase(std::remove(m.nombre.begin(), m.nombre.end(), '"'), m.nombre.end());
+            }
+
             for (size_t j = i; j < i + 15 && j < tokens.size(); ++j) {
-                if (tokens[j].lexeme == "especialidad") m.especialidad = tokens[j+2].lexeme;
-                if (tokens[j].lexeme == "codigo") m.codigo = tokens[j+2].lexeme;
+                // Validamos especialidad protegiendo contra errores
+                if (tokens[j].lexeme == "especialidad" && j + 2 < tokens.size()) {
+                    if (tokens[j+2].type != TokenType::SYMBOL) m.especialidad = tokens[j+2].lexeme;
+                    else m.especialidad = "N/A (Error)";
+                }
+                // Validamos código protegiendo contra errores
+                if (tokens[j].lexeme == "codigo" && j + 2 < tokens.size()) {
+                    if (tokens[j+2].type != TokenType::SYMBOL) m.codigo = tokens[j+2].lexeme;
+                    else m.codigo = "N/A (Error)";
+
+
+                    m.codigo.erase(std::remove(m.codigo.begin(), m.codigo.end(), '"'), m.codigo.end());
+                }
             }
             listaMedicos.push_back(m);
         }
+
+        // Bloque Citas
         if (tokens[i].lexeme == "cita") {
             Cita c;
-            if (i + 4 < tokens.size()) c.medico = tokens[i+4].lexeme; // cita: "P" con "M"
+            if (i + 4 < tokens.size()) {
+                c.medico = tokens[i+4].lexeme;
+                // LIMPIEZA: Quitamos las comillas del nombre del médico en la cita
+                c.medico.erase(std::remove(c.medico.begin(), c.medico.end(), '"'), c.medico.end());
+            }
             listaCitas.push_back(c);
         }
     }
@@ -96,11 +120,14 @@ void ReportGenerator::generateMedicoReport(const std::vector<Token>& tokens) {
     // 2. Conteo de citas por médico
     for (auto& m : listaMedicos) {
         for (const auto& c : listaCitas) {
-            if (m.nombre == c.medico) m.citasContadas++;
+            // Como ambos nombres ya no tienen comillas, la comparación será exacta
+            if (m.nombre == c.medico) {
+                m.citasContadas++;
+            }
         }
     }
 
-    // 3. Crear HTML
+    // 3. Crear HTML original
     std::ofstream file("Reporte_Medicos.html");
     file << "<html><head><meta charset='UTF-8'><style>table {border-collapse: collapse; width: 100%; font-family: Arial;} th, td {border: 1px solid #ddd; padding: 12px;} th {background-color: #2196F3; color: white;}</style></head><body>";
     file << "<h1>Reporte 2 - Carga de Médicos por Especialidad</h1>";
@@ -194,7 +221,7 @@ void ReportGenerator::generateStatsReport(const std::vector<Token>& tokens) {
         }
         if (tokens[i].lexeme == "diagnostico") {
             if (i + 2 < tokens.size()) pacientesConDiag.insert(tokens[i+2].lexeme);
-            for (size_t j = i; j < i + 20 && j < tokens.size(); ++j) {
+            for (size_t j = i; j < i + 40 && j < tokens.size(); ++j) {
                 if (tokens[j].lexeme == "medicamento" && j + 2 < tokens.size()) conteoMedicamentos[tokens[j+2].lexeme]++;
             }
         }
@@ -377,7 +404,7 @@ void ReportGenerator::generateGraphviz(const std::vector<Token>& tokens) {
             p.nombre.erase(std::remove(p.nombre.begin(), p.nombre.end(), '"'), p.nombre.end());
 
             std::string sangre = "";
-            for (size_t j = i; j < i + 15 && j < tokens.size(); ++j) {
+            for (size_t j = i; j < i + 40 && j < tokens.size(); ++j) {
                 if (tokens[j].lexeme == "tipo_sangre" && j + 2 < tokens.size()) sangre = tokens[j+2].lexeme;
             }
             sangre.erase(std::remove(sangre.begin(), sangre.end(), '"'), sangre.end());
@@ -407,7 +434,7 @@ void ReportGenerator::generateGraphviz(const std::vector<Token>& tokens) {
             c.medNombre.erase(std::remove(c.medNombre.begin(), c.medNombre.end(), '"'), c.medNombre.end());
 
             std::string f = "", h = "";
-            for (size_t j = i; j < i + 20 && j < tokens.size(); ++j) {
+            for (size_t j = i; j < i + 40 && j < tokens.size(); ++j) {
                 if (tokens[j].lexeme == "fecha" && j + 2 < tokens.size()) f = tokens[j+2].lexeme;
                 if (tokens[j].lexeme == "hora" && j + 2 < tokens.size()) h = tokens[j+2].lexeme;
             }
@@ -486,4 +513,5 @@ void ReportGenerator::generateGraphviz(const std::vector<Token>& tokens) {
 
     file << "}\n";
     file.close();
+    system("dot -Tpng hospital.dot -o hospital.png");
 }

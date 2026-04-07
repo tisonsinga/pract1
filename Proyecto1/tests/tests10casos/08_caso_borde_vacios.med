@@ -1,0 +1,10 @@
+HOSPITAL "Hospital Fantasma" {
+    PACIENTES {
+    };
+    MEDICOS {
+    };
+    CITAS {
+    };
+    DIAGNOSTICOS {
+    };
+};

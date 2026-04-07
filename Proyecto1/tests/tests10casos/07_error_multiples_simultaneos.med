@@ -1,0 +1,14 @@
+HOSPITAL "Sanatorio Los Pinos" {
+    PACIENTES {
+        paciente: "Hugo Paz" [edad: 70, tipo_sangre: "O++", habitacion: 700] %
+    };
+    MEDICOS {
+        medico: "Dr. Vega" [especialidad: CARDIOLOGIA, codigo: "MED-050"]
+    };
+    CITAS {
+        cita: "Hugo Paz" con "Dr. Vega" [fecha: 2026-99-99, hora: 15:30]
+    };
+    DIAGNOSTICOS {
+        diagnostico: "Hugo Paz" [condicion: "Tos", medicamento: "Jarabe, dosis: DIARIA]
+    };
+};

@@ -1,0 +1,13 @@
+HOSPITAL "Hospital Nintendo" {
+    PACIENTES {
+        paciente: "Mario Bross" [edad: 35, tipo_sangre: "A+", habitacion: 1]
+    };
+    MEDICOS {
+        medico: "Dr. Toad" [especialidad: MEDICINA_GENERAL, codigo: "MED-999"]
+    };
+    CITAS {
+        cita: "Mario Bross" con "Dr. Toad" [fecha: 2026-10-10, hora: 08:00]
+    };
+    DIAGNOSTICOS {
+    };
+};
